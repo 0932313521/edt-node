@@ -1,0 +1,13 @@
+name: test-worker
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: curl worker
+        run: |
+          code=$(curl -s -o resp.txt -w "%{http_code}" --max-time 30 "https://edt-run.l2932673558.workers.dev/ec6f1bee-cb43-45c9-be9a-991196735e6d")
+          echo "HTTP: $code"
+          head -c 400 resp.txt
