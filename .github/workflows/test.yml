@@ -6,8 +6,15 @@ jobs:
   t:
     runs-on: ubuntu-latest
     steps:
-      - name: curl worker
+      - name: curl workers
         run: |
-          code=$(curl -s -o resp.txt -w "%{http_code}" --max-time 30 "https://edt-run.l2932673558.workers.dev/ec6f1bee-cb43-45c9-be9a-991196735e6d")
-          echo "HTTP: $code"
-          head -c 400 resp.txt
+          for u in \
+            "https://edt-test.l2932673558.workers.dev" \
+            "https://edt-node.l2932673558.workers.dev" \
+            "https://edt-run.l2932673558.workers.dev/ec6f1bee-cb43-45c9-be9a-991196735e6d" ; do
+            echo "===== $u ====="
+            code=$(curl -s -o resp.txt -w "%{http_code}" --max-time 30 "$u")
+            echo "HTTP: $code"
+            head -c 200 resp.txt
+            echo ""
+          done
